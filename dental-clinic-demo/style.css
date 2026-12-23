@@ -1,0 +1,694 @@
+* { 
+    box-sizing: border-box; 
+}
+body{
+    background-color: #ffff;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 60px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    position: fixed;
+    top: 0; left: 0; 
+    width: 100%;
+    z-index: 1000;
+}
+.header h1 {
+    color: #0F172A;
+    font-size: 26px;
+    font-weight: 700;
+}
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.navbar{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.navbar ul{
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+.navbar a {
+    text-decoration: none;
+    color: #475569;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #0284C7;
+}
+.appointment-btn {
+    background-color: #0284C7;
+    color: #FFFFFF !important;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+.appointment-btn:hover {
+    background-color: #0369A1;
+}
+.login-btn {
+    padding: 12px 20px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+    background-color: transparent;
+    color: #000000 !important; 
+    border: 1.5px solid #0284C7;
+}
+
+.login-btn:hover {
+    background-color: #0369A1;
+}
+/* 3-Line Hamburger Button */
+.hamburger-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 38px;
+  height: 36px;
+  padding: 9px 7px;
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.hamburger-btn:hover {
+  background-color: #F0F9FF;
+  border-color: #BAE6FD;
+}
+.hamburger-btn span {
+  display: block;
+  width: 100%;
+  height: 2.5px;
+  background-color: #0F172A;
+  border-radius: 2px;
+}
+/* Dark blurred backdrop behind the open menu */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+  z-index: 1900;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.drawer-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* Sleek Slide-Out Drawer */
+.side-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 290px;
+  height: 100vh;
+  background-color: #FFFFFF;
+  box-shadow: 12px 0 40px rgba(15, 23, 42, 0.16);
+  padding: 28px 22px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.side-drawer.active {
+  transform: translateX(0);
+}
+.drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #E2E8F0;
+  margin-bottom: 20px;
+}
+.drawer-header h3 {
+  color: #0F172A;
+  font-size: 1.25rem;
+  margin: 0 0 4px;
+}
+.drawer-sub {
+  color: #0D9488;
+  font-size: 12px;
+  font-weight: 600;
+}
+.close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #F1F5F9;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.close-btn:hover {
+  background: #E2E8F0;
+  color: #0F172A;
+}
+/* Pill-style hover links */
+.drawer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.drawer-links a {
+  display: block;
+  padding: 12px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #334155;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.drawer-links a:hover {
+  background-color: #F0F9FF;
+  color: #0284C7;
+  transform: translateX(4px);
+}
+/* Bottom Contact & CTA Card */
+.drawer-footer {
+  margin-top: auto;
+  background: #F0F9FF;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #BAE6FD;
+}
+.drawer-footer p {
+  font-size: 12px;
+  color: #475569;
+  margin: 0 0 4px;
+}
+.drawer-footer strong {
+  display: block;
+  color: #0F172A;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.drawer-cta {
+  display: block;
+  text-align: center;
+  background: #0284C7;
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 11px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+.drawer-cta:hover {
+  background: #0369A1;
+}
+.main {
+  margin-top: 80px;
+}
+.hero {
+  background-color: #F0F9FF;
+  padding: 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #CCFBF1;
+  color: #0D9488;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.hero-txt h1 {
+  color: #0F172A;
+  font-size: 2.6rem;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.hero-txt p {
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 14px;
+}
+
+.hero-btn {
+  background-color: #0284C7;
+  color: #FFFFFF;
+  border: none;
+  padding: 13px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.hero-btn:hover {
+  background-color: #0369A1;
+}
+
+.outline-btn {
+  background-color: transparent;
+  color: #0284C7;
+  border: 1.5px solid #0284C7;
+}
+
+.outline-btn:hover {
+  background-color: #E0F2FE;
+}
+
+.hero-img img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 20px 35px rgba(15, 23, 42, 0.08);
+}
+/* ==========================================
+   SECTION 3: TREATMENTS & PRICING GRID
+   ========================================== */
+.treatments {
+  padding: 70px 60px;
+  background-color: #FFFFFF;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 48px;
+}
+
+.section-header h2 {
+  color: #0F172A;
+  font-size: 2.1rem;
+  margin-bottom: 12px;
+}
+
+.section-header p {
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* 3-Column Responsive Grid */
+.treatments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+/* Individual Card Box */
+.treatment-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.treatment-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.1);
+}
+
+.treatment-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Text & Button Wrapper */
+.card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.price {
+  color: #0284C7;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.card-body h3 {
+  color: #0F172A;
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.card-body p {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* Pushes all buttons flush to the bottom edge */
+.select-btn {
+  margin-top: auto;
+  width: 100%;
+  padding: 12px;
+  background-color: #F0F9FF;
+  color: #0284C7;
+  border: 1.5px solid #0284C7;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.select-btn:hover {
+  background-color: #0284C7;
+  color: #FFFFFF;
+}
+/* ==========================================
+   SECTION 4: MEET OUR SPECIALISTS
+   ========================================== */
+.doctors {
+  padding: 70px 60px;
+  background-color: #F0F9FF;
+}
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+.doctor-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+  transition: transform 0.25s ease;
+}
+.doctor-card:hover {
+  transform: translateY(-5px);
+}
+.doctor-card img {
+  width: 100%;
+  height: 550px;
+  object-fit: cover;
+  object-position: top; /* Keeps faces from getting cropped at the top */
+  display: block;
+}
+.doctor-info {
+  padding: 22px;
+}
+.specialty {
+  display: inline-block;
+  color: #0284C7;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.doctor-info h3 {
+  color: #0F172A;
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+.qual {
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.timings {
+  display: inline-block;
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  color: #334155;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+/* ==========================================
+   SECTION 5: INTERACTIVE APPOINTMENT BOOKER
+   ========================================== */
+.booking-section {
+  padding: 70px 60px;
+  background-color: #FFFFFF;
+}
+
+.booking-box {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 36px;
+  max-width: 1050px;
+  margin: 0 auto;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 36px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.booking-inputs {
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-inputs h2 {
+  color: #0F172A;
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.booking-inputs > p {
+  color: #475569;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.booking-inputs label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.booking-inputs input,
+.booking-inputs select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: #F8FAFC;
+  margin-bottom: 16px;
+  outline: none;
+}
+
+.booking-inputs input:focus,
+.booking-inputs select:focus {
+  border-color: #0284C7;
+  background-color: #FFFFFF;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.error-msg {
+  color: #DC2626;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  min-height: 20px;
+}
+
+#book-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #0284C7;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#book-btn:hover {
+  background-color: #0369A1;
+}
+
+/* Right Receipt Box */
+.booking-receipt {
+  background-color: #F0F9FF;
+  border: 1px solid #BAE6FD;
+  border-radius: 12px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.receipt-placeholder {
+  text-align: center;
+  color: #475569;
+}
+
+.receipt-placeholder h3 {
+  color: #0F172A;
+  margin-bottom: 10px;
+}
+
+.confirmed-pill {
+  display: inline-block;
+  background-color: #CCFBF1;
+  color: #0D9488;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+#receipt-token {
+  color: #0284C7;
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+}
+
+.receipt-details {
+  background-color: #FFFFFF;
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  margin-bottom: 14px;
+}
+
+.receipt-details p {
+  color: #334155;
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+}
+
+.receipt-note {
+  color: #64748B;
+  font-size: 0.85rem;
+}
+
+/* ==========================================
+   SECTION 6: DARK MEDICAL FOOTER
+   ========================================== */
+.footer {
+  background-color: #0F172A;
+  color: #CBD5E1;
+  padding: 55px 60px 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.footer-col h3,
+.footer-col h4 {
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+.footer-col p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.footer-bottom {
+  border-top: 1px solid #1E293B;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748B;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS (MAX-WIDTH 768PX)
+   ========================================== */
+@media (max-width: 768px) {
+  .header {
+    padding: 14px 20px;
+  }
+
+  .navbar {
+    display: none;
+  }
+
+  .hero,
+  .treatments,
+  .doctors,
+  .booking-section,
+  .footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .hero,
+  .booking-box,
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-txt h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero-img img {
+    height: 260px;
+  }
+}
